@@ -1,43 +1,39 @@
 pipeline {
     agent any
 
-    environment {
-        IMAGE_NAME = "devops-app"
-    }
-
     stages {
 
         stage('Clone') {
             steps {
-                git branch: 'main', url: 'https://github.com/your-repo.git'
+                echo 'Cloning repo...'
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Install') {
             steps {
                 sh 'npm install'
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Build Docker') {
             steps {
-                sh 'docker build -t $IMAGE_NAME .'
+                sh 'docker build -t devops-app .'
             }
         }
 
         stage('Run Container') {
             steps {
-                sh 'docker run -d -p 3000:3000 $IMAGE_NAME'
+                sh 'docker run -d -p 3000:3000 devops-app'
             }
         }
     }
 
     post {
         success {
-            echo 'Deployment Successful ✅'
+            echo 'SUCCESS ✅'
         }
         failure {
-            echo 'Pipeline Failed ❌'
+            echo 'FAILED ❌'
         }
     }
 }
